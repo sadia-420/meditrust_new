@@ -1,0 +1,8 @@
+<nav class="panel-nav" aria-label="Admin panel" data-reveal>
+  <a href="{% url 'ui:dashboard' %}" {% if panel == 'overview' %}aria-current="page"{% endif %}>Overview</a>
+  <a href="{% url 'ui:panel_organisations' %}" {% if panel == 'orgs' %}aria-current="page"{% endif %}>Organisations{% if pending_orgs %} <span class="count">{{ pending_orgs }}</span>{% endif %}</a>
+  <a href="{% url 'ui:panel_reports' %}" {% if panel == 'reports' %}aria-current="page"{% endif %}>Reports{% if open_reports %} <span class="count">{{ open_reports }}</span>{% endif %}</a>
+  <a href="{% url 'ui:panel_batches' %}" {% if panel == 'batches' %}aria-current="page"{% endif %}>Batches</a>
+  <a href="{% url 'ui:panel_alerts' %}" {% if panel == 'alerts' %}aria-current="page"{% endif %}>Alerts</a>
+  {% if user.is_superuser %}<a href="/admin/" class="plain">Database admin</a>{% endif %}
+</nav>

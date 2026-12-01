@@ -1,0 +1,51 @@
+{% extends "ui/base.html" %}
+{% block title %}Privacy policy · MediTrust{% endblock %}
+{% block content %}
+<article class="card prose" data-reveal>
+  <h1>Privacy policy</h1>
+  <p class="hint">Last updated: 29 November 2026</p>
+
+  <p>MediTrust lets anyone check whether a medicine pack matches a registered record. This page explains what we collect and why. We keep it short on purpose.</p>
+
+  <h2>What we collect when you check a pack</h2>
+  <ul>
+    <li><b>The code or serial you check</b> and the result (for example "verified" or "expired").</li>
+    <li><b>The time of the check</b> and how many times that pack has been checked.</li>
+    <li><b>Your IP address</b>, used to spot abuse and automated guessing.</li>
+    <li><b>An anonymous visitor ID</b> stored in a session cookie. It lets us notice when one signed QR is checked from several browsers. We store only a scrambled (hashed) form of it.</li>
+  </ul>
+  <p>You do not need an account to check a pack. We do not ask for your name, phone number or location, and we do not use your camera image. QR scanning happens inside your browser.</p>
+
+  <h2>What we collect when you report a medicine</h2>
+  <p>Only what you type into the report form: the serial, what looked wrong, where you bought it, and an optional contact detail. A scrambled form of your IP address is stored to limit spam.</p>
+
+  <h2>Partner accounts (manufacturers and pharmacies)</h2>
+  <p>We store organisation name, licence number, address, email, username and a securely hashed password, plus the stock, transfer and sales records that partners enter.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To show you a verification result.</li>
+    <li>To detect copied, reused or tampered codes and unusual checking patterns.</li>
+    <li>To let administrators review reports and recall unsafe batches.</li>
+  </ul>
+  <p>We do not sell your data and we do not show advertising.</p>
+
+  <h2>Cookies</h2>
+  <p>We use only essential cookies: a session cookie (visitor ID and login), a security cookie that protects forms, and a language preference cookie. We do not use tracking or advertising cookies.</p>
+
+  <h2>Who can see it</h2>
+  <p>Verification and report records are visible to MediTrust administrators. Manufacturers and pharmacies can see records about their own stock. We may share information with a health regulator or law enforcement when the law requires it or to protect public safety.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Verification logs and reports are kept while they are useful for safety investigations. You can ask us to delete a report you submitted.</p>
+
+  <h2>Your choices</h2>
+  <p>You may ask what we hold about you, or ask us to correct or delete it, by writing to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+
+  <h2>Security</h2>
+  <p>Connections use HTTPS. QR codes are cryptographically signed, passwords are hashed, and sign-in attempts are rate limited. No system is perfectly secure, so please report anything that looks wrong.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+</article>
+{% endblock %}

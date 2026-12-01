@@ -1,0 +1,25 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Report a suspicious medicine" %} · MediTrust{% endblock %}
+{% block content %}
+<form class="card auth wide" method="post" data-reveal>{% csrf_token %}
+  <h1>{% trans "Report a suspicious medicine" %}</h1>
+  <p>{% trans "Tell us what looked wrong. An administrator reviews every report. No account is needed." %}</p>
+  <p class="hint" style="margin-bottom:1.25rem">{% trans "If you feel unwell after taking a medicine, contact a doctor or pharmacist first." %}</p>
+
+  {{ form.non_field_errors }}
+  <div class="field">{{ form.serial.label_tag }}{{ form.serial }}{{ form.serial.errors }}
+    <p class="hint">{% trans "Printed under the QR, like MT-XXXXXXXXXX. Leave empty if you do not have it." %}</p></div>
+  <div class="field">{{ form.reason.label_tag }}{{ form.reason }}{{ form.reason.errors }}</div>
+  <div class="field">{{ form.details.label_tag }}{{ form.details }}{{ form.details.errors }}</div>
+  <div class="field">{{ form.where_bought.label_tag }}{{ form.where_bought }}{{ form.where_bought.errors }}</div>
+  <div class="field">{{ form.contact.label_tag }}{{ form.contact }}{{ form.contact.errors }}
+    <p class="hint">{% trans "Optional. Only used if we need to ask a question about your report." %}</p></div>
+  <div style="position:absolute;left:-9999px" aria-hidden="true">{{ form.website }}</div>
+
+  <div class="actions" style="margin-top:1rem">
+    <button class="btn magnetic" type="submit">{% trans "Send report" %}</button>
+    <a class="btn alt" href="{% url 'ui:landing' %}">{% trans "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

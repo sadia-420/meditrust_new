@@ -1,0 +1,121 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="theme-color" content="#0A1A15">
+<meta name="description" content="{% block meta_description %}{% trans 'MediTrust — verify your medicine in seconds. Scan the QR on any pack to check its source, batch, expiry, recall and sale status.' %}{% endblock %}">
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310A37F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MediTrust">
+<meta property="og:title" content="{% block og_title %}MediTrust — Verify your medicine{% endblock %}">
+<meta property="og:description" content="{% trans 'Scan the QR on any pack to check its source, batch, expiry, recall and sale status.' %}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+<meta name="twitter:card" content="summary">
+{% block robots %}{% endblock %}
+<title>{% block title %}MediTrust{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'ui/mt.css' %}?v=20261130-v5">
+</head>
+<body>
+<a class="skip" href="#main">{% trans "Skip to content" %}</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/></symbol>
+<symbol id="i-bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+</defs></svg>
+
+<header class="top" id="site-header">
+  <div class="wrap">
+    <a class="brand" href="{% url 'ui:landing' %}">
+      <svg aria-hidden="true"><use href="#i-shield"/></svg>MediTrust
+    </a>
+    <a class="btn sm nav-scan" href="{% url 'ui:scan' %}"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>{% trans "Scan" %}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{% trans 'Menu' %}">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="{% url 'ui:scan' %}" class="nav-scan-link" {% if request.resolver_match.url_name == 'scan' %}aria-current="page"{% endif %}>{% trans "Scan" %}</a>
+      <a href="{% url 'ui:report' %}" {% if request.resolver_match.url_name == 'report' %}aria-current="page"{% endif %}>{% trans "Report" %}</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'ui:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>{% if user.role == 'ADMIN' %}{% trans "Admin panel" %}{% else %}{% trans "Dashboard" %}{% endif %}</a>
+        <form method="post" action="{% url 'ui:logout' %}" class="navform">{% csrf_token %}<button type="submit">{% trans "Log out" %}</button></form>
+      {% else %}
+        <details class="nav-partners">
+          <summary>{% trans "For partners" %}</summary>
+          <div class="nav-menu">
+            <a href="{% url 'ui:manufacturer_login' %}">{% trans "Manufacturer" %}</a>
+            <a href="{% url 'ui:retailer_login' %}">{% trans "Pharmacy" %}</a>
+            <a href="{% url 'ui:register' %}">{% trans "Register" %}</a>
+          </div>
+        </details>
+        <a href="{% url 'ui:login' %}">{% trans "Log in" %}</a>
+      {% endif %}
+      <form action="{% url 'set_language' %}" method="post" class="navform lang-switch">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% get_current_language as CUR_LANG %}
+        {% if CUR_LANG == 'bn' %}<button name="language" value="en" type="submit" lang="en" aria-label="Switch to English">EN</button>
+        {% else %}<button name="language" value="bn" type="submit" lang="bn" aria-label="বাংলায় দেখুন">বাংলা</button>{% endif %}
+      </form>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="{% block main_class %}{% endblock %}">
+  {% block full_width %}
+  <div class="wrap">
+    {% for message in messages %}
+      <div role="status" class="card notice {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+  {% endblock %}
+</main>
+
+<footer class="site-footer noprint">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg aria-hidden="true"><use href="#i-shield"/></svg>MediTrust
+        </div>
+        <p class="footer-tagline">{% trans "Verify your medicine. Trust your health." %}</p>
+        <p class="footer-note">{% trans "MediTrust checks registered records. It is not medical advice and cannot prove what is inside a pack." %}</p>
+      </div>
+      <div>
+        <h4>{% trans "Product" %}</h4>
+        <a href="{% url 'ui:scan' %}">{% trans "Scan" %}</a>
+        <a href="{% url 'ui:scan' %}#serial">{% trans "Verify serial" %}</a>
+        <a href="{% url 'ui:report' %}">{% trans "Report a medicine" %}</a>
+        <a href="{% url 'ui:faq' %}">{% trans "FAQ" %}</a>
+      </div>
+      <div>
+        <h4>{% trans "For partners" %}</h4>
+        <a href="{% url 'ui:manufacturer_login' %}">{% trans "Manufacturer" %}</a>
+        <a href="{% url 'ui:retailer_login' %}">{% trans "Pharmacy" %}</a>
+        <a href="{% url 'ui:register' %}">{% trans "Register" %}</a>
+      </div>
+      <div>
+        <h4>{% trans "Legal" %}</h4>
+        <a href="{% url 'ui:privacy' %}">{% trans "Privacy" %}</a>
+        <a href="{% url 'ui:terms' %}">{% trans "Terms" %}</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MediTrust</span>
+      <span>{% trans "Made with care for patients" %}</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'ui/animations.js' %}?v=20261130-v5" defer></script>
+{% block scripts %}{% endblock %}
+</body></html>

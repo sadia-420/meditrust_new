@@ -1,0 +1,11 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Report received" %} · MediTrust{% endblock %}
+{% block content %}
+<section class="card auth wide" style="text-align:center" data-reveal>
+  <div class="seal" style="color:var(--ok);width:96px;height:96px"><svg aria-hidden="true"><use href="#i-ok"/></svg></div>
+  <h1>{% trans "Thank you. Your report was received." %}</h1>
+  <p style="max-width:52ch;margin:0 auto 1.75rem">{% trans "An administrator will review it. Do not use the medicine until a pharmacist or doctor has checked it." %}</p>
+  <div class="actions" style="justify-content:center"><a class="btn" href="{% url 'ui:landing' %}">{% trans "Back to home" %}</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+.venv/
+.runenv/
+.idea/
+__pycache__/
+*.py[cod]
+.meditrust_secret
+.env
+staticfiles/
+*.sqlite3-journal
+.cache/
+db.sqlite3
+*.mo.bak

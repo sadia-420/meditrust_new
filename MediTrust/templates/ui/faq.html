@@ -1,0 +1,19 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}FAQ · MediTrust{% endblock %}
+{% block content %}
+<article class="card prose" data-reveal>
+  <h1>Frequently asked questions</h1>
+  <details class="faq"><summary>What does MediTrust check?</summary><p>Whether the QR or serial on your pack matches a record registered by the manufacturer, whether its details were altered, whether the batch is expired or recalled, and whether the strip was already sold.</p></details>
+  <details class="faq"><summary>Does a green result mean the medicine is safe?</summary><p>No. It means the pack matches a registered record. Always compare the printed details with the result, buy from a licensed pharmacy, and follow your doctor’s advice.</p></details>
+  <details class="faq"><summary>The result says “Code not found”. Is the medicine fake?</summary><p>Not necessarily. Check the characters for typing mistakes first. If it still fails, ask the pharmacy where the pack came from, and use the report form so we can look into it.</p></details>
+  <details class="faq"><summary>What does “Code checked on another browser” mean?</summary><p>The same signed QR has been checked from more than one browser. This can happen if you switch phones, or if the code was copied. Ask the pharmacy to confirm the pack and its source.</p></details>
+  <details class="faq"><summary>What does “Already sold” mean?</summary><p>All tablets in that strip were recorded as sold. If someone is offering it to you again, ask the pharmacy to check it.</p></details>
+  <details class="faq"><summary>My camera does not work. What can I do?</summary><p>Allow camera access in your browser settings, make sure the code is well lit and still, or type the serial printed under the QR on the scan page.</p></details>
+  <details class="faq"><summary>Do I need an account or an app?</summary><p>No. Checking a pack works in any modern phone browser without an account.</p></details>
+  <details class="faq"><summary>What data do you keep about my checks?</summary><p>The code you checked, the result, the time, your IP address and an anonymous visitor ID. See the Privacy page for details.</p></details>
+  <details class="faq"><summary>I am a pharmacy or manufacturer. How do I join?</summary><p>Use Register, fill in your licence details, and an administrator will approve your account before you can manage stock.</p></details>
+  <details class="faq"><summary>How do I report a suspicious medicine?</summary><p>Use the Report page. You do not need an account, and you can include the serial if you have it.</p></details>
+  <p style="margin-top:1.5rem"><a class="btn" href="{% url 'ui:report' %}">Report a suspicious medicine</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "ui/base.html" %}
+{% block title %}Organisations · Admin · MediTrust{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1 class="dashboard-title" data-reveal>Organisations</h1>
+{% include "ui/_panel_nav.html" %}
+
+<div class="filter-bar" data-reveal>
+  <div class="pills" role="tablist" aria-label="Filter">
+    <a href="?tab=pending" {% if tab == 'pending' %}aria-current="true"{% endif %}>Waiting <span class="count">{{ counts.pending }}</span></a>
+    <a href="?tab=approved" {% if tab == 'approved' %}aria-current="true"{% endif %}>Approved <span class="count">{{ counts.approved }}</span></a>
+    <a href="?tab=blocked" {% if tab == 'blocked' %}aria-current="true"{% endif %}>Blocked <span class="count">{{ counts.blocked }}</span></a>
+    <a href="?tab=all" {% if tab == 'all' %}aria-current="true"{% endif %}>All <span class="count">{{ counts.all }}</span></a>
+  </div>
+  <form method="get" class="find-form" role="search">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <label class="sr-only" for="q">Search</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Search name, email, licence" type="search">
+    <button class="btn alt sm" type="submit">Search</button>
+  </form>
+</div>
+
+{% if page_obj %}
+<div class="org-grid">
+  {% for org in page_obj %}
+  <article class="card org" data-reveal>
+    <header>
+      <div>
+        <h3>{{ org.organization_name|default:org.username }}</h3>
+        <span class="hint">@{{ org.username }}</span>
+      </div>
+      <div class="tags">
+        <span class="tag {% if org.role == 'MANUFACTURER' %}ok{% else %}warn{% endif %}">{{ org.get_role_display }}</span>
+        {% if not org.is_active %}<span class="tag bad">Blocked</span>{% elif org.is_verified %}<span class="tag ok">Approved</span>{% else %}<span class="tag warn">Waiting</span>{% endif %}
+      </div>
+    </header>
+    <dl class="facts">
+      <div><dt>Licence</dt><dd class="code">{{ org.license_no|default:"-" }}</dd></div>
+      <div><dt>Email</dt><dd>{{ org.email|default:"-" }}</dd></div>
+      <div><dt>Address</dt><dd>{{ org.address|default:"-" }}</dd></div>
+      <div><dt>Joined</dt><dd>{{ org.date_joined|date:"d M Y" }}</dd></div>
+    </dl>
+    <form method="post" class="org-actions">{% csrf_token %}
+      <input type="hidden" name="user" value="{{ org.pk }}"><input type="hidden" name="tab" value="{{ tab }}"><input type="hidden" name="q" value="{{ q }}">
+      {% if not org.is_active %}
+        <button class="btn sm" name="action" value="activate">Unblock</button>
+      {% elif not org.is_verified %}
+        <button class="btn sm" name="action" value="approve">Approve</button>
+        <button class="btn danger sm" name="action" value="reject" onclick="return confirm('Block this organisation from logging in?')">Reject</button>
+      {% else %}
+        <button class="btn alt sm" name="action" value="revoke" onclick="return confirm('Remove approval? They will not be able to manage stock.')">Remove approval</button>
+        <button class="btn danger sm" name="action" value="deactivate" onclick="return confirm('Block this organisation from logging in?')">Block</button>
+      {% endif %}
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% include "ui/_pagination.html" %}
+{% else %}
+<div class="empty-state" data-reveal><p class="hint" style="margin:0">Nothing here.</p></div>
+{% endif %}
+{% endblock %}

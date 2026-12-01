@@ -1,0 +1,74 @@
+{% extends "ui/base.html" %}
+{% block title %}Admin overview · MediTrust{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+
+<h1 class="dashboard-title" data-reveal>Admin overview</h1>
+{% include "ui/_panel_nav.html" %}
+
+<!-- KPI cards -->
+<div class="stats kpis">
+  <a class="card stat kpi {% if pending_orgs %}attention{% endif %}" href="{% url 'ui:panel_organisations' %}" data-reveal>
+    <b>{{ pending_orgs }}</b><span>Waiting for approval</span></a>
+  <a class="card stat kpi {% if open_reports %}attention{% endif %}" href="{% url 'ui:panel_reports' %}" data-reveal data-delay="60">
+    <b>{{ open_reports }}</b><span>Reports to review</span></a>
+  <a class="card stat kpi {% if alerts_7d %}attention{% endif %}" href="{% url 'ui:panel_alerts' %}" data-reveal data-delay="120">
+    <b>{{ alerts_7d }}</b><span>Warnings in 7 days</span></a>
+  <div class="card stat" data-reveal data-delay="180"><b>{{ scans_total }}</b><span>Pack checks</span></div>
+  <div class="card stat" data-reveal data-delay="240"><b>{{ units_total }}</b><span>Registered strips</span></div>
+  <a class="card stat kpi" href="{% url 'ui:panel_batches' %}" data-reveal data-delay="300">
+    <b>{{ batches_active }}</b><span>Active batches ({{ batches_recalled }} recalled)</span></a>
+</div>
+
+<!-- Waiting for approval -->
+<section class="card section-gap" data-reveal>
+  <div class="card-head"><h2>Waiting for approval</h2><a href="{% url 'ui:panel_organisations' %}">See all</a></div>
+  {% if latest_pending %}
+    <ul class="mini-list">
+      {% for org in latest_pending %}
+      <li>
+        <div><b>{{ org.organization_name|default:org.username }}</b>
+          <span class="hint">{{ org.get_role_display }} · licence {{ org.license_no|default:"-" }} · {{ org.date_joined|date:"d M Y" }}</span></div>
+        <form method="post" action="{% url 'ui:panel_organisations' %}">{% csrf_token %}
+          <input type="hidden" name="user" value="{{ org.pk }}"><input type="hidden" name="action" value="approve">
+          <button class="btn sm" type="submit">Approve</button></form>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p class="hint" style="margin:0">Nobody is waiting. New sign-ups appear here.</p></div>
+  {% endif %}
+</section>
+
+<!-- Latest reports -->
+<section class="card section-gap" data-reveal>
+  <div class="card-head"><h2>Public reports {% if open_reports %}<span class="tag warn">{{ open_reports }} to review</span>{% endif %}</h2>
+    <a href="{% url 'ui:panel_reports' %}">See all</a></div>
+  {% if latest_reports %}
+    <ul class="mini-list">
+      {% for r in latest_reports %}
+      <li><div><b>{{ r.get_reason_display }}</b> <span class="code">{{ r.serial|default:"" }}</span>
+        <span class="hint">{{ r.created_at|date:"d M Y H:i" }} · {{ r.details|truncatechars:110 }}</span></div>
+        {% if r.reviewed %}<span class="tag ok">Reviewed</span>{% else %}<span class="tag warn">New</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p class="hint" style="margin:0">No reports yet.</p></div>
+  {% endif %}
+</section>
+
+<!-- Latest alerts -->
+<section class="card section-gap" data-reveal>
+  <div class="card-head"><h2>Latest warnings</h2><a href="{% url 'ui:panel_alerts' %}">See all</a></div>
+  {% if latest_alerts %}
+    <ul class="mini-list">
+      {% for a in latest_alerts %}
+      <li><div><b class="code">{{ a.unit.serial_number|default:a.submitted_code|default:"-" }}</b>
+        <span class="hint">{{ a.scanned_at|date:"d M Y H:i" }}</span></div><span class="tag bad">{{ a.verification_result }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p class="hint" style="margin:0">No warnings recorded. Everything looks clean.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}Scan a medicine · MediTrust{% endblock %}
+
+{% block content %}
+<div class="grid g2 scan-layout">
+  <div data-reveal="left">
+    <h1>{% trans "Scan a medicine" %}</h1>
+    <p>{% trans "Point your camera at the QR on the medicine strip. Keep the code still and well lit." %}</p>
+    {% include "ui/_scanner.html" %}
+  </div>
+
+  <form class="card self-start" method="post" data-reveal="right" data-delay="100">{% csrf_token %}
+    <h2>{% trans "Use the printed serial" %}</h2>
+    <p>{% trans "Check the serial if the label is damaged or your camera is unavailable." %}</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="field">
+      <label for="serial">{% trans "Serial under the QR" %}</label>
+      <input id="serial" name="code" value="{{ code }}" placeholder="MT-XXXXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+    </div>
+    <button class="btn full magnetic" type="submit">{% trans "Check serial" %}</button>
+    <p class="hint">{% trans "A manual lookup checks the registered serial. Scan the signed QR to check its signature." %}</p>
+    <p class="hint"><a href="{% url 'ui:report' %}">{% trans "Pack looks wrong or the serial will not work? Report it." %}</a></p>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}{% include "ui/_scanner_scripts.html" %}{% endblock %}

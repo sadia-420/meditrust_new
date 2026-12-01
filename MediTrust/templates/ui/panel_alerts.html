@@ -1,0 +1,37 @@
+{% extends "ui/base.html" %}
+{% block title %}Alerts · Admin · MediTrust{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1 class="dashboard-title" data-reveal>Warnings</h1>
+{% include "ui/_panel_nav.html" %}
+<p class="hint" style="margin-bottom:1rem">Checks that failed a signature, expiry or reuse test, plus codes that were not found. A warning is a reason to look, not proof of a fake.</p>
+
+<div class="filter-bar" data-reveal>
+  <div class="pills">
+    <a href="?" {% if not result %}aria-current="true"{% endif %}>All</a>
+    {% for k in kinds %}<a href="?result={{ k|urlencode }}" {% if result == k %}aria-current="true"{% endif %}>{{ k }}</a>{% endfor %}
+  </div>
+</div>
+
+{% if page_obj %}
+<div class="scroll" data-reveal>
+  <table class="stack">
+    <thead><tr><th>Time</th><th>Code / serial</th><th>Result</th><th>Checks</th><th>IP</th></tr></thead>
+    <tbody>
+      {% for e in page_obj %}
+      <tr>
+        <td>{{ e.scanned_at|date:"d M Y H:i" }}</td>
+        <td class="code">{% if e.unit %}<a href="{% url 'ui:verify' e.unit.unique_hash_code %}">{{ e.unit.serial_number }}</a>{% else %}{{ e.submitted_code|default:"-" }}{% endif %}</td>
+        <td><span class="tag bad">{{ e.verification_result|default:"-" }}</span></td>
+        <td>{{ e.scan_count }}</td>
+        <td class="code">{{ e.location|default:"-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "ui/_pagination.html" %}
+{% else %}
+<div class="empty-state" data-reveal><p class="hint" style="margin:0">No warnings recorded.</p></div>
+{% endif %}
+{% endblock %}

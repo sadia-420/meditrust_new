@@ -1,0 +1,123 @@
+# MediTrust - three Django apps with fixes 1-10
+
+This combines the supplied green frontend with the working Django application. Screens query real data; stock, transfers, receipts, sales and recalls persist in SQLite. No mock result pages or hard-coded dashboard numbers are used.
+
+
+## Three-app project structure
+
+This release meets the structure requirement with **3 custom Django apps, 7 model classes and 11 explicit foreign key fields**.
+
+| Custom app | Model classes | Foreign key fields |
+| --- | --- | ---: |
+| `accounts` | `User` | 0 |
+| `medicines` | `Medicine`, `Batch`, `MedicineUnit` | 5 |
+| `tracking` | `OwnershipTransfer`, `VerificationLog`, `Sale` | 6 |
+| Total | 7 classes | 11 |
+
+Each app has its own models, forms, views, URLs, admin registrations and migrations. The existing `ui` URL names and public URLs are retained.
+
+**Updating an existing local or PythonAnywhere installation:** follow [UPGRADE_THREE_APPS.md](UPGRADE_THREE_APPS.md). Its helper backs up the existing installation and retains the current database, passwords, signing key and hosting configuration. Use the normal startup below only for a new copy.
+
+For compatibility with the already deployed user table and migration history, `accounts` keeps the historical Django app label `core`. It is registered as `accounts.apps.AccountsConfig`; `core` is only a small import-compatibility package and is not a fourth installed app. Existing user administration stays at `/admin/core/user/`. Medicine and tracking administration now have their own app groups.
+
+Verify the structure directly:
+
+```bash
+python manage.py project_structure
+```
+
+## Start on Windows
+
+Python 3.12 or newer is required. Python 3.14 matches the original project.
+
+1. Extract this ZIP into a new folder. Open the inner `PythonProject26` folder containing `manage.py` in PyCharm.
+2. Double-click `RUN_WINDOWS.bat`, or use the commands below in the PyCharm terminal.
+3. Open http://127.0.0.1:8000/ in Chrome. Keep the terminal open.
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000
+```
+
+The original uploaded database is included. Migrations add fields and baseline signatures without removing existing records. If you have newer data in a different working copy, back up that database and use it here before running migrations. The demo command creates missing accounts and sample stock; it does not reset existing passwords or duplicate batches.
+
+| Portal | Username | Demo password |
+| --- | --- | --- |
+| Manufacturer: `/login/manufacturer/` | square | pass1234 |
+| Pharmacy / retailer: `/login/pharmacy/` | lazz | pass1234 |
+| Administrator: `/login/admin/` | admin | admin123 |
+
+## Try the complete flow
+
+1. Log in as `square`. Add a medicine or use an existing one. Create a batch with its dates, quantity and tablets per strip.
+2. Open its QR sheet. Set the website address if another device will scan the labels, then print or save the QR sheet.
+3. Choose Transfer and select `lazz`.
+4. Log out, log in as `lazz`, and use Receive a batch. Scan/upload the carton QR or enter the assigned batch number. Confirm receipt.
+5. Record a sale from pharmacy stock. Sales history shows the individual record.
+6. In a private browser window, scan/upload a strip QR without logging in. It checks the signature, registered data, recall, expiry, sale status and browser-reuse signal.
+7. Log in as the manufacturer and recall the batch with a reason. The original signed QR now displays the recall, and sales and delivery operations are blocked.
+
+Scanning inside the website supports start/stop/restart, camera selection where available, QR-image upload and a printed-serial fallback. For an uploaded image: choose the file, check the preview, then click **Scan image**. The result opens after decoding; an unreadable image shows a retry message. The QR decoder is bundled locally, so no CDN is required for scanning. Google Fonts are optional; system fonts work offline.
+
+## Same-Wi-Fi phone setup
+
+A ZIP cannot assign your PC a public domain or bypass the phone browser's camera restrictions.
+
+1. Start the server with `0.0.0.0:8000`, as above. Allow your own private network through Windows Firewall if Windows asks.
+2. Run `ipconfig` on your PC and find its Wi-Fi IPv4 address, for example `192.168.1.25`.
+3. On the phone, open `http://192.168.1.25:8000/`. The PC and phone must be on the same Wi-Fi and the server must remain running.
+4. On the manufacturer's QR sheet, change Website address to `http://192.168.1.25:8000`. Reprint the codes after changing the address.
+5. A phone's native camera can open those links. Inside the website, QR-image upload and serial entry work on that HTTP address. **Live browser camera access requires HTTPS, or localhost on the device running the browser.** Use a reachable HTTPS deployment for live scanning on phones.
+
+In a hosted environment, set `MEDITRUST_PUBLIC_BASE_URL` to the site's HTTPS origin. When it is absent, QR links use the selected QR-sheet address or the current request's origin; localhost is not hard-coded. Changing the phone-reachable address means reprinting previously issued labels.
+
+## Signed data and code-reuse policy
+
+- Every batch and strip gets a server-issued HMAC-SHA256 signature. It covers the registered medicine information, manufacturer ID, batch identity, manufacture/expiry dates and, for strips, their identity, serial and tablet count.
+- QR links retain the signature. Verification checks it and compares the current record against its issued signature. Altered registered details cause an integrity warning; they are not automatically re-signed on ordinary edits.
+- Ownership changes, sales and recalls do not alter the issued identity. They are checked separately, so the same printed QR remains usable after a transfer or recall.
+- Original unsigned labels are shown as unsigned. Reprint from the new QR sheet to get signed labels. Manual serial lookups explicitly say that they do not validate a QR signature.
+- Ordinary reloads in the same browser do not trigger a scan-count threshold. Owner/manufacturer/admin operational checks do not claim the public first-check marker.
+- The first public signed check records a privacy-preserving browser-session fingerprint. A check from a different browser flags the code as shared or possibly copied. Further checks display that warning. Sharing browsers, private browsing or clearing cookies can trigger it, so it is an investigation signal, not proof of a fake.
+- A copied label scanned before the original can still be the first check. Neither a QR code nor a signature proves the physical contents are genuine. Stronger physical authentication would require a trusted physical feature such as a protected one-time code or tamper-evident packaging. This build does not claim to solve that physical problem.
+- Status messages distinguish Registered medicine, Registered serial, Unsigned link, Invalid signature, Altered details, Reused code, Expired, Recalled, Already sold and Code not found.
+
+A local private `.meditrust_secret` is generated on first launch. Keep it stable and back it up with the database: changing or losing it invalidates existing signatures. It is intentionally absent from the ZIP. For deployment, provide a stable private `DJANGO_SECRET_KEY` to all instances. Do not publish that key or your runtime secret file. Demo accounts are for local demonstration; use private credentials and normal Django HTTPS/deployment settings for a hosted service.
+
+## Partner frontend integration
+
+The original palette, fonts, cards, landing-page structure, scanner panels, dashboards, QR sheets and verification seals were retained. Mock forms now use real Django forms and CSRF protection. Registration is connected with administrator approval, medicine-information fields persist, stock supports search/pagination, and the sales-history page uses real records. These supporting integrations make the partner's visible screens work with the backend.
+
+New organisation accounts can log in but cannot manage stock until approved. The administrator can approve them at `/admin/core/user/`. Recalls are issued from the manufacturer or admin dashboard, with a mandatory reason and actor/time recorded.
+
+The existing tablet-sale design remains: a unit is a strip, with a configurable number of tablets, and it becomes fully sold only when all its tablets are recorded as sold. A public scan never sells it. This is a documented implementation choice for your revised class diagram.
+
+## Checks
+
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py test
+```
+
+See `QA_REPORT.md` for the completed checks and remaining device-dependent limits. See `FIXES_1_TO_10.md` for the numbered mapping.
+
+## Third-party code
+
+`static/vendor/html5-qrcode-2.3.8.min.js` is html5-qrcode 2.3.8, distributed under Apache-2.0. Its licence is included beside it. A small marked local patch catches aborted video-play promises during camera stop/navigation. Django, qrcode and Pillow retain their respective upstream licences and are installed from `requirements.txt`.
+
+## Historical scanner-only update
+
+The five-file change below describes the earlier scanner-only release. For this three-app release, use UPGRADE_THREE_APPS.md instead.
+
+The earlier scanner-only update replaced these five files:
+
+- `templates/ui/base.html`
+- `templates/ui/_scanner.html`
+- `templates/ui/_scanner_scripts.html`
+- `static/ui/scan.js`
+- `static/ui/mt.css`
+
+Restart the Django server and press Ctrl+F5 once in Chrome. Keep your existing database and runtime signing key. This scanner update does not require any new database migrations. If you are starting a separate fresh copy instead, use the normal startup instructions above.

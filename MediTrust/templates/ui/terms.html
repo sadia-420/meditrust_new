@@ -1,0 +1,36 @@
+{% extends "ui/base.html" %}
+{% block title %}Terms of use · MediTrust{% endblock %}
+{% block content %}
+<article class="card prose" data-reveal>
+  <h1>Terms of use</h1>
+  <p class="hint">Last updated: 29 November 2026</p>
+
+  <h2>1. What MediTrust does</h2>
+  <p>MediTrust compares a code or serial against records entered by registered manufacturers and pharmacies. A matching record means the code is registered and its details have not been changed. <b>It does not prove that the medicine inside the pack is genuine, safe or suitable for you.</b></p>
+
+  <h2>2. Not medical advice</h2>
+  <p>MediTrust is not a medical service. Always follow the advice of your doctor or pharmacist. If a result is a warning, do not use the medicine and ask a pharmacist to check it. This is not proof of a counterfeit either. Warnings such as "checked on another browser" or "code not found" can have innocent causes.</p>
+
+  <h2>3. Using the service</h2>
+  <ul>
+    <li>Checking a pack is free and does not need an account.</li>
+    <li>Do not try to guess codes, overload the service, or interfere with its security. We limit the number of requests per connection.</li>
+    <li>Do not submit false reports.</li>
+  </ul>
+
+  <h2>4. Partner accounts</h2>
+  <p>Manufacturer and pharmacy accounts must be approved by an administrator. Partners are responsible for the accuracy of the batches, stock, transfers and sales they enter, and for keeping their password private. We may suspend an account that enters false data or misuses the service.</p>
+
+  <h2>5. Recalls</h2>
+  <p>Manufacturers and administrators can recall a batch. Recalled batches show a warning to everyone who checks them, and sales are blocked.</p>
+
+  <h2>6. Availability and liability</h2>
+  <p>We work to keep MediTrust available and accurate, but we provide it "as is" without guarantees. To the extent the law allows, we are not liable for loss caused by relying on a result, by incorrect data entered by partners, or by the service being unavailable.</p>
+
+  <h2>7. Changes</h2>
+  <p>We may update these terms. The date at the top shows the latest version.</p>
+
+  <h2>8. Contact</h2>
+  <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+</article>
+{% endblock %}

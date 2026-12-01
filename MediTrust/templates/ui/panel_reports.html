@@ -1,0 +1,44 @@
+{% extends "ui/base.html" %}
+{% block title %}Reports · Admin · MediTrust{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1 class="dashboard-title" data-reveal>Public reports</h1>
+{% include "ui/_panel_nav.html" %}
+
+<div class="filter-bar" data-reveal>
+  <div class="pills">
+    <a href="?status=new" {% if status == 'new' %}aria-current="true"{% endif %}>To review</a>
+    <a href="?status=reviewed" {% if status == 'reviewed' %}aria-current="true"{% endif %}>Reviewed</a>
+    <a href="?status=all" {% if status == 'all' %}aria-current="true"{% endif %}>All</a>
+  </div>
+</div>
+
+{% if page_obj %}
+<div class="stack-list">
+  {% for r in page_obj %}
+  <article class="card report" data-reveal>
+    <header>
+      <div><h3>{{ r.get_reason_display }}</h3><span class="hint">{{ r.created_at|date:"d M Y H:i" }}</span></div>
+      {% if r.reviewed %}<span class="tag ok">Reviewed</span>{% else %}<span class="tag warn">New</span>{% endif %}
+    </header>
+    <p>{{ r.details|linebreaksbr }}</p>
+    <dl class="facts">
+      <div><dt>Serial</dt><dd class="code">{{ r.serial|default:"-" }}</dd></div>
+      <div><dt>Matched pack</dt><dd>{% if r.unit %}<a href="{% url 'ui:verify' r.unit.unique_hash_code %}">{{ r.unit.batch.medicine.name }} · {{ r.unit.batch.batch_number }}</a>{% else %}No match{% endif %}</dd></div>
+      <div><dt>Bought at</dt><dd>{{ r.where_bought|default:"-" }}</dd></div>
+      <div><dt>Contact</dt><dd>{{ r.contact|default:"-" }}</dd></div>
+    </dl>
+    <form method="post" class="org-actions">{% csrf_token %}
+      <input type="hidden" name="report" value="{{ r.pk }}"><input type="hidden" name="status" value="{{ status }}">
+      {% if r.reviewed %}<button class="btn alt sm" name="action" value="reopen">Reopen</button>
+      {% else %}<button class="btn sm" name="action" value="review">Mark as reviewed</button>{% endif %}
+      {% if r.unit and not r.unit.batch.is_recalled %}<a class="btn danger sm" href="{% url 'ui:recall_batch' r.unit.batch.pk %}">Recall this batch</a>{% endif %}
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% include "ui/_pagination.html" %}
+{% else %}
+<div class="empty-state" data-reveal><p class="hint" style="margin:0">No reports in this list.</p></div>
+{% endif %}
+{% endblock %}

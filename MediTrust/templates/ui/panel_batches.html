@@ -1,0 +1,46 @@
+{% extends "ui/base.html" %}
+{% block title %}Batches · Admin · MediTrust{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1 class="dashboard-title" data-reveal>Batches</h1>
+{% include "ui/_panel_nav.html" %}
+
+<div class="filter-bar" data-reveal>
+  <div class="pills">
+    <a href="?state=all" {% if state == 'all' %}aria-current="true"{% endif %}>All</a>
+    <a href="?state=active" {% if state == 'active' %}aria-current="true"{% endif %}>Active</a>
+    <a href="?state=expired" {% if state == 'expired' %}aria-current="true"{% endif %}>Expired</a>
+    <a href="?state=recalled" {% if state == 'recalled' %}aria-current="true"{% endif %}>Recalled</a>
+  </div>
+  <form method="get" class="find-form" role="search">
+    <input type="hidden" name="state" value="{{ state }}">
+    <label class="sr-only" for="q">Search</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Search batch, medicine, maker" type="search">
+    <button class="btn alt sm" type="submit">Search</button>
+  </form>
+</div>
+
+{% if page_obj %}
+<div class="scroll" data-reveal>
+  <table class="stack">
+    <thead><tr><th>Batch</th><th>Medicine</th><th>Maker</th><th>Strips</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in page_obj %}
+      <tr>
+        <td class="code">{{ b.batch_number }}</td>
+        <td>{{ b.medicine.name }}</td>
+        <td>{{ b.medicine.manufacturer }}</td>
+        <td>{{ b.strips }}</td>
+        <td>{{ b.expiry_date }}</td>
+        <td>{% if b.is_recalled %}<span class="tag bad">Recalled</span>{% elif b.is_expired %}<span class="tag warn">Expired</span>{% else %}<span class="tag ok">Active</span>{% endif %}</td>
+        <td>{% if not b.is_recalled %}<a class="btn danger sm" href="{% url 'ui:recall_batch' b.pk %}">Recall</a>{% else %}<span class="hint">{{ b.recalled_at|date:"d M Y" }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "ui/_pagination.html" %}
+{% else %}
+<div class="empty-state" data-reveal><p class="hint" style="margin:0">No batches match.</p></div>
+{% endif %}
+{% endblock %}

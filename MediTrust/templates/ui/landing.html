@@ -1,0 +1,138 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}MediTrust — Verify your medicine{% endblock %}
+{% block main_class %}has-hero{% endblock %}
+
+{% block full_width %}
+
+<!-- DARK HERO -->
+<section class="hero-v2">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy" data-reveal>
+
+      <span class="eyebrow-certified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ico" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        {% trans "Built for patients and pharmacies" %}
+      </span>
+
+      <h1>
+        {% trans "Know your medicine is real — before you take it." %}
+      </h1>
+      <p>{% trans "Scan the QR on any pack. See its source, batch, expiry, recall and sale status in seconds. No app, no account." %}</p>
+
+      <div class="hero-cta">
+        <a class="btn lg magnetic" href="{% url 'ui:scan' %}">
+          <svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>
+          {% trans "Scan a medicine" %}
+        </a>
+        <a class="btn ghost lg" href="#how">
+          {% trans "How it works" %}
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="trust-row">
+        <span>✓ {% trans "Signed QR codes" %}</span>
+        <span>✓ {% trans "Tamper-evident records" %}</span>
+        <span>✓ {% trans "No stock changes on check" %}</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="scale" data-delay="200">
+      <div class="glass-card" role="group" aria-label="{% trans 'Example result' %}">
+        <span class="demo-badge">{% trans "Example only — not a real pack" %}</span>
+        <div class="seal-wrap">
+          <div class="seal-glow"></div>
+          <div class="seal" style="color:var(--primary);width:120px;height:120px;box-shadow:0 0 0 8px rgba(16,163,127,.2),0 10px 40px rgba(16,163,127,.4)">
+            <svg aria-hidden="true" style="width:52px;height:52px"><use href="#i-ok"/></svg>
+          </div>
+        </div>
+        <h3>{% trans "Verified pack" %}</h3>
+        <dl>
+          <div><dt>{% trans "Medicine" %}</dt><dd>Paracetamol 500 mg</dd></div>
+          <div><dt>{% trans "Manufacturer" %}</dt><dd>Acme Pharma Ltd.</dd></div>
+          <div><dt>{% trans "Batch" %}</dt><dd>AC-2026-04</dd></div>
+          <div><dt>{% trans "Expires" %}</dt><dd>Dec 2027</dd></div>
+          <div><dt>{% trans "Pharmacy" %}</dt><dd>Lakeside Pharmacy</dd></div>
+          <div><dt>{% trans "Status" %}</dt><dd><span class="tag ok">{% trans "Saleable" %}</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP (real numbers from the database; hidden until there is something to show) -->
+{% if stats.scans or stats.pharmacies or stats.manufacturers %}
+<section class="wrap stats-strip" aria-label="{% trans 'MediTrust in numbers' %}">
+  <div class="grid g2 compact">
+    {% if stats.scans %}<div class="card stat" data-reveal><b data-counter="{{ stats.scans }}">{{ stats.scans }}</b><span>{% trans "Pack checks recorded" %}</span></div>{% endif %}
+    {% if stats.pharmacies %}<div class="card stat" data-reveal data-delay="100"><b data-counter="{{ stats.pharmacies }}">{{ stats.pharmacies }}</b><span>{% trans "Approved pharmacies" %}</span></div>{% endif %}
+    {% if stats.manufacturers %}<div class="card stat" data-reveal data-delay="200"><b data-counter="{{ stats.manufacturers }}">{{ stats.manufacturers }}</b><span>{% trans "Approved manufacturers" %}</span></div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- HOW IT WORKS -->
+<section class="wrap" id="how" style="padding-top:5rem">
+  <div style="text-align:center;max-width:640px;margin:0 auto 2rem" data-reveal>
+    <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem)">{% trans "How a pack is protected" %}</h2>
+    <p style="color:var(--sub);font-size:1.05rem;margin:0 auto">{% trans "Three steps keep a medicine verifiable from factory to hand." %}</p>
+  </div>
+  <ol class="steps">
+    <li data-reveal data-delay="0">
+      <h3>{% trans "Made and coded" %}</h3>
+      <p>{% trans "The manufacturer registers the batch and prints a signed QR on every strip." %}</p>
+    </li>
+    <li data-reveal data-delay="120">
+      <h3>{% trans "Received by a pharmacy" %}</h3>
+      <p>{% trans "The pharmacy confirms delivery. Every strip is recorded under that pharmacy." %}</p>
+    </li>
+    <li data-reveal data-delay="240">
+      <h3>{% trans "Checked by you" %}</h3>
+      <p>{% trans "See registered details, stock status, and any expiry, recall or reuse warning." %}</p>
+    </li>
+  </ol>
+</section>
+
+<!-- WHAT YOU MIGHT SEE -->
+<section class="wrap" style="padding-top:5rem" aria-labelledby="results-h">
+  <div style="text-align:center;max-width:640px;margin:0 auto 2rem" data-reveal>
+    <h2 id="results-h" style="font-size:clamp(1.7rem,3.5vw,2.4rem)">{% trans "What the result means" %}</h2>
+    <p style="color:var(--sub);font-size:1.05rem;margin:0 auto">{% trans "Every result tells you what to do next. A warning is a reason to ask, not proof of a fake." %}</p>
+  </div>
+  <div class="grid g2 results-guide">
+    <div class="card" data-reveal><span class="tag ok">{% trans "Registered medicine" %}</span><p>{% trans "The QR matches its record, and the batch is in date and not recalled. Compare the details with your pack." %}</p></div>
+    <div class="card" data-reveal data-delay="60"><span class="tag warn">{% trans "Code not found" %}</span><p>{% trans "Check the characters, then ask the pharmacy where the pack came from. You can also report it." %}</p></div>
+    <div class="card" data-reveal data-delay="120"><span class="tag bad">{% trans "Medicine expired" %}</span><p>{% trans "Do not use it. Return it to the pharmacy." %}</p></div>
+    <div class="card" data-reveal data-delay="180"><span class="tag bad">{% trans "Batch recalled" %}</span><p>{% trans "Do not use it. The manufacturer or regulator pulled this batch. Ask the pharmacy for return instructions." %}</p></div>
+    <div class="card" data-reveal data-delay="240"><span class="tag warn">{% trans "Already sold" %}</span><p>{% trans "Every tablet in this strip is recorded as sold. If it is offered to you again, ask the pharmacy to check it." %}</p></div>
+    <div class="card" data-reveal data-delay="300"><span class="tag warn">{% trans "Checked on another browser" %}</span><p>{% trans "The same code was checked from several browsers. It may have been copied. Ask the pharmacy to confirm the pack." %}</p></div>
+  </div>
+  <p style="text-align:center;margin-top:1.5rem"><a href="{% url 'ui:report' %}">{% trans "Something looks wrong? Report a suspicious medicine" %}</a> · <a href="{% url 'ui:faq' %}">{% trans "Read the FAQ" %}</a></p>
+</section>
+
+<!-- CTA BANNER -->
+<section class="wrap" style="padding-top:5rem">
+  <div data-reveal style="
+      background:linear-gradient(135deg,#0A1A15 0%,#16342A 100%);
+      border-radius:24px;padding:3rem 2rem;text-align:center;color:#fff;
+      position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(10,26,21,.25)">
+    <div style="position:absolute;inset:-50% -20% auto auto;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(16,163,127,.25),transparent 70%);pointer-events:none"></div>
+    <h2 style="color:#fff;font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:.75rem;position:relative">{% trans "Ready to check a pack?" %}</h2>
+    <p style="color:rgba(255,255,255,.7);margin:0 auto 1.75rem;position:relative;max-width:46ch">{% trans "Scan with your phone camera, or type the serial printed under the QR." %}</p>
+    <a class="btn lg magnetic" href="{% url 'ui:scan' %}" style="position:relative">
+      <svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>{% trans "Start scanning" %}
+    </a>
+  </div>
+</section>
+
+{% endblock %}

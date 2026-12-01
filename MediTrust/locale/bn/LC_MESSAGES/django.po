@@ -1,0 +1,493 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MediTrust 1.0\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Built for patients and pharmacies"
+msgstr "রোগী ও ফার্মেসির জন্য তৈরি"
+
+msgid "Know your medicine is real — before you take it."
+msgstr "ওষুধ খাওয়ার আগেই জেনে নিন সেটি আসল কি না।"
+
+msgid ""
+"Scan the QR on any pack. See its source, batch, expiry, recall and sale "
+"status in seconds. No app, no account."
+msgstr ""
+"যেকোনো প্যাকের QR স্ক্যান করুন। কয়েক সেকেন্ডে উৎস, ব্যাচ, মেয়াদ, "
+"প্রত্যাহার ও বিক্রির অবস্থা দেখুন। কোনো অ্যাপ বা অ্যাকাউন্ট লাগবে না।"
+
+msgid "Scan a medicine"
+msgstr "ওষুধ স্ক্যান করুন"
+
+msgid "How it works"
+msgstr "কীভাবে কাজ করে"
+
+msgid "Signed QR codes"
+msgstr "স্বাক্ষরিত QR কোড"
+
+msgid "Tamper-evident records"
+msgstr "পরিবর্তন ধরা পড়ে এমন রেকর্ড"
+
+msgid "No stock changes on check"
+msgstr "যাচাইয়ে স্টকে কোনো পরিবর্তন হয় না"
+
+msgid "Example result"
+msgstr "উদাহরণ ফলাফল"
+
+msgid "Example only — not a real pack"
+msgstr "শুধু উদাহরণ — আসল প্যাক নয়"
+
+msgid "Verified pack"
+msgstr "যাচাইকৃত প্যাক"
+
+msgid "Medicine"
+msgstr "ওষুধ"
+
+msgid "Manufacturer"
+msgstr "প্রস্তুতকারক"
+
+msgid "Batch"
+msgstr "ব্যাচ"
+
+msgid "Expires"
+msgstr "মেয়াদ শেষ"
+
+msgid "Pharmacy"
+msgstr "ফার্মেসি"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "Saleable"
+msgstr "বিক্রয়যোগ্য"
+
+msgid "MediTrust in numbers"
+msgstr "সংখ্যায় MediTrust"
+
+msgid "Pack checks recorded"
+msgstr "নথিভুক্ত প্যাক যাচাই"
+
+msgid "Approved pharmacies"
+msgstr "অনুমোদিত ফার্মেসি"
+
+msgid "Approved manufacturers"
+msgstr "অনুমোদিত প্রস্তুতকারক"
+
+msgid "How a pack is protected"
+msgstr "প্যাক কীভাবে সুরক্ষিত থাকে"
+
+msgid "Three steps keep a medicine verifiable from factory to hand."
+msgstr "কারখানা থেকে আপনার হাত পর্যন্ত তিনটি ধাপে ওষুধ যাচাইযোগ্য থাকে।"
+
+msgid "Made and coded"
+msgstr "তৈরি ও কোডযুক্ত"
+
+msgid ""
+"The manufacturer registers the batch and prints a signed QR on every strip."
+msgstr ""
+"প্রস্তুতকারক ব্যাচ নিবন্ধন করে এবং প্রতিটি স্ট্রিপে স্বাক্ষরিত QR ছাপে।"
+
+msgid "Received by a pharmacy"
+msgstr "ফার্মেসিতে গ্রহণ"
+
+msgid ""
+"The pharmacy confirms delivery. Every strip is recorded under that pharmacy."
+msgstr ""
+"ফার্মেসি ডেলিভারি নিশ্চিত করে। প্রতিটি স্ট্রিপ সেই ফার্মেসির নামে নথিভুক্ত "
+"হয়।"
+
+msgid "Checked by you"
+msgstr "আপনার যাচাই"
+
+msgid ""
+"See registered details, stock status, and any expiry, recall or reuse "
+"warning."
+msgstr ""
+"নিবন্ধিত তথ্য, স্টকের অবস্থা এবং মেয়াদ, প্রত্যাহার বা পুনর্ব্যবহারের "
+"সতর্কতা দেখুন।"
+
+msgid "What the result means"
+msgstr "ফলাফলের অর্থ কী"
+
+msgid ""
+"Every result tells you what to do next. A warning is a reason to ask, not "
+"proof of a fake."
+msgstr ""
+"প্রতিটি ফলাফল জানায় এরপর কী করবেন। সতর্কতা মানে প্রশ্ন করার কারণ, নকল "
+"হওয়ার প্রমাণ নয়।"
+
+msgid "Registered medicine"
+msgstr "নিবন্ধিত ওষুধ"
+
+msgid ""
+"The QR matches its record, and the batch is in date and not recalled. "
+"Compare the details with your pack."
+msgstr ""
+"QR রেকর্ডের সঙ্গে মিলেছে, ব্যাচের মেয়াদ আছে এবং প্রত্যাহার হয়নি। প্যাকের "
+"তথ্যের সঙ্গে মিলিয়ে দেখুন।"
+
+msgid "Code not found"
+msgstr "কোড পাওয়া যায়নি"
+
+msgid ""
+"Check the characters, then ask the pharmacy where the pack came from. You "
+"can also report it."
+msgstr ""
+"অক্ষরগুলো আবার দেখুন, তারপর ফার্মেসিকে জিজ্ঞাসা করুন প্যাকটি কোথা থেকে "
+"এসেছে। আপনি রিপোর্টও করতে পারেন।"
+
+msgid "Medicine expired"
+msgstr "ওষুধের মেয়াদ শেষ"
+
+msgid "Do not use it. Return it to the pharmacy."
+msgstr "ব্যবহার করবেন না। ফার্মেসিতে ফেরত দিন।"
+
+msgid "Batch recalled"
+msgstr "ব্যাচ প্রত্যাহার করা হয়েছে"
+
+msgid ""
+"Do not use it. The manufacturer or regulator pulled this batch. Ask the "
+"pharmacy for return instructions."
+msgstr ""
+"ব্যবহার করবেন না। প্রস্তুতকারক বা নিয়ন্ত্রক সংস্থা এই ব্যাচ তুলে নিয়েছে। "
+"ফেরতের নিয়ম ফার্মেসির কাছ থেকে জেনে নিন।"
+
+msgid "Already sold"
+msgstr "আগেই বিক্রি হয়েছে"
+
+msgid ""
+"Every tablet in this strip is recorded as sold. If it is offered to you "
+"again, ask the pharmacy to check it."
+msgstr ""
+"এই স্ট্রিপের সব ট্যাবলেট বিক্রি হয়েছে বলে নথিভুক্ত। আবার আপনাকে দেওয়া হলে "
+"ফার্মেসিকে যাচাই করতে বলুন।"
+
+msgid "Checked on another browser"
+msgstr "অন্য ব্রাউজারে যাচাই হয়েছে"
+
+msgid ""
+"The same code was checked from several browsers. It may have been copied. "
+"Ask the pharmacy to confirm the pack."
+msgstr ""
+"একই কোড একাধিক ব্রাউজার থেকে যাচাই হয়েছে। এটি কপি করা হতে পারে। ফার্মেসিকে "
+"প্যাকটি নিশ্চিত করতে বলুন।"
+
+msgid "Something looks wrong? Report a suspicious medicine"
+msgstr "কিছু সন্দেহজনক মনে হচ্ছে? সন্দেহজনক ওষুধের রিপোর্ট করুন"
+
+msgid "Read the FAQ"
+msgstr "সাধারণ প্রশ্নোত্তর পড়ুন"
+
+msgid "Ready to check a pack?"
+msgstr "প্যাক যাচাই করতে প্রস্তুত?"
+
+msgid "Scan with your phone camera, or type the serial printed under the QR."
+msgstr "ফোনের ক্যামেরায় স্ক্যান করুন, অথবা QR-এর নিচে ছাপা সিরিয়াল লিখুন।"
+
+msgid "Start scanning"
+msgstr "স্ক্যান শুরু করুন"
+
+msgid "Report a suspicious medicine"
+msgstr "সন্দেহজনক ওষুধের রিপোর্ট"
+
+msgid ""
+"Tell us what looked wrong. An administrator reviews every report. No account"
+" is needed."
+msgstr ""
+"কী সন্দেহজনক মনে হয়েছে তা জানান। একজন অ্যাডমিনিস্ট্রেটর প্রতিটি রিপোর্ট "
+"দেখেন। অ্যাকাউন্ট লাগে না।"
+
+msgid ""
+"If you feel unwell after taking a medicine, contact a doctor or pharmacist "
+"first."
+msgstr ""
+"ওষুধ খাওয়ার পর অসুস্থ বোধ করলে আগে ডাক্তার বা ফার্মাসিস্টের সঙ্গে যোগাযোগ "
+"করুন।"
+
+msgid ""
+"Printed under the QR, like MT-XXXXXXXXXX. Leave empty if you do not have it."
+msgstr "QR-এর নিচে ছাপা থাকে, যেমন MT-XXXXXXXXXX। না থাকলে ফাঁকা রাখুন।"
+
+msgid "Optional. Only used if we need to ask a question about your report."
+msgstr ""
+"ঐচ্ছিক। আপনার রিপোর্ট নিয়ে প্রশ্ন করার প্রয়োজন হলেই শুধু ব্যবহার করা হবে।"
+
+msgid "Send report"
+msgstr "রিপোর্ট পাঠান"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid ""
+"Point your camera at the QR on the medicine strip. Keep the code still and "
+"well lit."
+msgstr ""
+"ওষুধের স্ট্রিপের QR-এর দিকে ক্যামেরা ধরুন। কোডটি স্থির ও আলোকিত রাখুন।"
+
+msgid "Use the printed serial"
+msgstr "ছাপা সিরিয়াল ব্যবহার করুন"
+
+msgid ""
+"Check the serial if the label is damaged or your camera is unavailable."
+msgstr "লেবেল নষ্ট হলে বা ক্যামেরা না থাকলে সিরিয়াল দিয়ে যাচাই করুন।"
+
+msgid "Serial under the QR"
+msgstr "QR-এর নিচের সিরিয়াল"
+
+msgid "Check serial"
+msgstr "সিরিয়াল যাচাই করুন"
+
+msgid ""
+"A manual lookup checks the registered serial. Scan the signed QR to check "
+"its signature."
+msgstr ""
+"হাতে লিখে খোঁজা শুধু নিবন্ধিত সিরিয়াল মেলায়। স্বাক্ষর যাচাই করতে "
+"স্বাক্ষরিত QR স্ক্যান করুন।"
+
+msgid "Pack looks wrong or the serial will not work? Report it."
+msgstr "প্যাক সন্দেহজনক বা সিরিয়াল কাজ করছে না? রিপোর্ট করুন।"
+
+msgid ""
+"MediTrust — verify your medicine in seconds. Scan the QR on any pack to "
+"check its source, batch, expiry, recall and sale status."
+msgstr ""
+"MediTrust — কয়েক সেকেন্ডে ওষুধ যাচাই করুন। যেকোনো প্যাকের QR স্ক্যান করে "
+"উৎস, ব্যাচ, মেয়াদ, প্রত্যাহার ও বিক্রির অবস্থা দেখুন।"
+
+msgid ""
+"Scan the QR on any pack to check its source, batch, expiry, recall and sale "
+"status."
+msgstr ""
+"যেকোনো প্যাকের QR স্ক্যান করে উৎস, ব্যাচ, মেয়াদ, প্রত্যাহার ও বিক্রির "
+"অবস্থা দেখুন।"
+
+msgid "Skip to content"
+msgstr "মূল অংশে যান"
+
+msgid "Scan"
+msgstr "স্ক্যান"
+
+msgid "Report"
+msgstr "রিপোর্ট"
+
+msgid "For partners"
+msgstr "অংশীদারদের জন্য"
+
+msgid "Register"
+msgstr "নিবন্ধন"
+
+msgid "Log in"
+msgstr "লগ ইন"
+
+msgid "Verify your medicine. Trust your health."
+msgstr "ওষুধ যাচাই করুন। স্বাস্থ্যে আস্থা রাখুন।"
+
+msgid ""
+"MediTrust checks registered records. It is not medical advice and cannot "
+"prove what is inside a pack."
+msgstr ""
+"MediTrust নিবন্ধিত রেকর্ড মেলায়। এটি চিকিৎসা পরামর্শ নয় এবং প্যাকের ভেতরে "
+"কী আছে তা প্রমাণ করতে পারে না।"
+
+msgid "Product"
+msgstr "সেবা"
+
+msgid "Verify serial"
+msgstr "সিরিয়াল যাচাই"
+
+msgid "Report a medicine"
+msgstr "ওষুধের রিপোর্ট"
+
+msgid "FAQ"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "Legal"
+msgstr "আইনি"
+
+msgid "Privacy"
+msgstr "গোপনীয়তা"
+
+msgid "Terms"
+msgstr "শর্তাবলি"
+
+msgid "Made with care for patients"
+msgstr "রোগীদের কথা ভেবে যত্নে তৈরি"
+
+msgid "Report received"
+msgstr "রিপোর্ট গৃহীত হয়েছে"
+
+msgid "Thank you. Your report was received."
+msgstr "ধন্যবাদ। আপনার রিপোর্ট পেয়েছি।"
+
+msgid ""
+"An administrator will review it. Do not use the medicine until a pharmacist "
+"or doctor has checked it."
+msgstr ""
+"একজন অ্যাডমিনিস্ট্রেটর এটি দেখবেন। ফার্মাসিস্ট বা ডাক্তার পরীক্ষা না করা "
+"পর্যন্ত ওষুধটি ব্যবহার করবেন না।"
+
+msgid "Back to home"
+msgstr "হোমে ফিরুন"
+
+msgid ""
+"This code does not match a MediTrust record. Check for typing errors and ask"
+" the pharmacy to verify the source. This result alone does not prove a "
+"product is counterfeit."
+msgstr ""
+"এই কোড MediTrust-এর কোনো রেকর্ডের সঙ্গে মেলেনি। লেখায় ভুল আছে কি না দেখুন "
+"এবং ফার্মেসিকে উৎস যাচাই করতে বলুন। শুধু এই ফলাফল প্রমাণ করে না যে ওষুধটি "
+"নকল।"
+
+msgid "Details could not be verified"
+msgstr "তথ্য যাচাই করা যায়নি"
+
+msgid ""
+"The registered medicine or batch details no longer match their issued "
+"signature. Ask the pharmacy or manufacturer to investigate before using this"
+" pack."
+msgstr ""
+"নিবন্ধিত ওষুধ বা ব্যাচের তথ্য আর মূল স্বাক্ষরের সঙ্গে মিলছে না। এই প্যাক "
+"ব্যবহারের আগে ফার্মেসি বা প্রস্তুতকারককে তদন্ত করতে বলুন।"
+
+msgid "QR signature does not match"
+msgstr "QR স্বাক্ষর মেলেনি"
+
+msgid ""
+"This QR link was altered or belongs to a different record. Scan the original"
+" label and ask the pharmacy to verify it."
+msgstr ""
+"এই QR লিংক পরিবর্তিত হয়েছে বা অন্য রেকর্ডের। আসল লেবেলটি স্ক্যান করুন এবং "
+"ফার্মেসিকে যাচাই করতে বলুন।"
+
+msgid ""
+"This batch has been recalled. Do not use it; contact the pharmacy for return"
+" instructions."
+msgstr ""
+"এই ব্যাচ প্রত্যাহার করা হয়েছে। ব্যবহার করবেন না; ফেরতের নিয়ম জানতে "
+"ফার্মেসির সঙ্গে যোগাযোগ করুন।"
+
+msgid ""
+"This batch is past its registered expiry date. Do not use it; contact the "
+"pharmacy."
+msgstr ""
+"এই ব্যাচ নিবন্ধিত মেয়াদের তারিখ পার করেছে। ব্যবহার করবেন না; ফার্মেসির "
+"সঙ্গে যোগাযোগ করুন।"
+
+msgid ""
+"All tablets in this strip have been recorded as sold. This is a sale status,"
+" not proof of counterfeiting. If it is being offered for sale again, ask the"
+" pharmacy to check it."
+msgstr ""
+"এই স্ট্রিপের সব ট্যাবলেট বিক্রি হয়েছে বলে নথিভুক্ত। এটি বিক্রির অবস্থা, নকল"
+" হওয়ার প্রমাণ নয়। আবার বিক্রির জন্য দেওয়া হলে ফার্মেসিকে যাচাই করতে বলুন।"
+
+msgid "Registered serial"
+msgstr "নিবন্ধিত সিরিয়াল"
+
+msgid "Unsigned QR link"
+msgstr "স্বাক্ষরহীন QR লিংক"
+
+msgid ""
+"The serial matches a registered record, but this lookup does not check the "
+"printed QR signature. Scan the current signed label for the full check."
+msgstr ""
+"সিরিয়াল একটি নিবন্ধিত রেকর্ডের সঙ্গে মিলেছে, কিন্তু এই খোঁজে ছাপা QR-এর "
+"স্বাক্ষর যাচাই হয় না। পূর্ণ যাচাইয়ের জন্য বর্তমান স্বাক্ষরিত লেবেল স্ক্যান"
+" করুন।"
+
+msgid "Code checked on another browser"
+msgstr "কোড অন্য ব্রাউজারে যাচাই হয়েছে"
+
+msgid ""
+"This signed code has been checked from more than one browser. It may have "
+"been shared or copied. Ask the pharmacy to confirm the pack and its source; "
+"this alert is not proof of a fake."
+msgstr ""
+"এই স্বাক্ষরিত কোড একাধিক ব্রাউজার থেকে যাচাই হয়েছে। এটি শেয়ার বা কপি করা "
+"হতে পারে। ফার্মেসিকে প্যাক ও উৎস নিশ্চিত করতে বলুন; এই সতর্কতা নকল হওয়ার "
+"প্রমাণ নয়।"
+
+msgid "Registered stock record"
+msgstr "নিবন্ধিত স্টক রেকর্ড"
+
+msgid ""
+"These registered details match their issued data signature. This is your "
+"operational stock view; scan the printed QR to check a label."
+msgstr ""
+"এই নিবন্ধিত তথ্য মূল ডেটা স্বাক্ষরের সঙ্গে মিলেছে। এটি আপনার স্টক দেখার ভিউ;"
+" লেবেল যাচাই করতে ছাপা QR স্ক্যান করুন।"
+
+msgid ""
+"The QR signature matches the registered details. The batch is in date and "
+"not recalled. Compare these details with the pack; a matching code alone "
+"cannot prove the physical contents are genuine."
+msgstr ""
+"QR স্বাক্ষর নিবন্ধিত তথ্যের সঙ্গে মিলেছে। ব্যাচের মেয়াদ আছে এবং প্রত্যাহার "
+"হয়নি। এই তথ্য প্যাকের সঙ্গে মিলিয়ে দেখুন; শুধু কোড মিললেই ভেতরের ওষুধ আসল "
+"তা প্রমাণ হয় না।"
+
+msgid ""
+"No registered serial matches that entry. Check the characters printed under "
+"the QR."
+msgstr ""
+"এই সিরিয়ালের সঙ্গে কোনো নিবন্ধিত সিরিয়াল মেলেনি। QR-এর নিচে ছাপা অক্ষরগুলো"
+" আবার দেখুন।"
+
+msgid "Menu"
+msgstr "মেনু"
+
+msgid "Admin panel"
+msgstr "অ্যাডমিন প্যানেল"
+
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+msgid "Log out"
+msgstr "লগ আউট"
+
+msgid "About this medicine"
+msgstr "এই ওষুধ সম্পর্কে"
+
+msgid ""
+"Information from the manufacturer. Always follow the advice of your doctor "
+"or pharmacist."
+msgstr ""
+"প্রস্তুতকারকের দেওয়া তথ্য। সবসময় ডাক্তার বা ফার্মাসিস্টের পরামর্শ মেনে "
+"চলুন।"
+
+msgid "What it is used for"
+msgstr "কীসের জন্য ব্যবহার হয়"
+
+msgid "How to take it (dosage)"
+msgstr "কীভাবে খাবেন (মাত্রা)"
+
+msgid "Side effects"
+msgstr "পার্শ্বপ্রতিক্রিয়া"
+
+msgid "Precautions and warnings"
+msgstr "সতর্কতা ও সাবধানতা"
+
+msgid "Composition"
+msgstr "উপাদান"
+
+msgid ""
+"The manufacturer has not added product information for this medicine yet."
+msgstr "প্রস্তুতকারক এই ওষুধের তথ্য এখনও যোগ করেননি।"
+
+msgid "Feeling unwell after taking a medicine? Get medical help."
+msgstr "ওষুধ খাওয়ার পর অসুস্থ বোধ করলে চিকিৎসকের সাহায্য নিন।"
+
+msgid "Report a problem with this pack"
+msgstr "এই প্যাকের সমস্যা রিপোর্ট করুন"
+
+msgid ""
+"Medicine information is hidden because this pack should not be used, or its "
+"details could not be verified."
+msgstr ""
+"এই প্যাক ব্যবহার করা উচিত নয়, বা এর তথ্য যাচাই করা যায়নি, তাই ওষুধের তথ্য "
+"লুকানো হয়েছে।"

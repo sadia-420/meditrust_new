@@ -1,0 +1,133 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}{{ result.title }} · MediTrust{% endblock %}
+{% block content %}
+
+<div class="verify-layout">
+
+  <!-- ───── Result header ───── -->
+  <section class="result {{ result.tone }}" aria-live="polite" data-reveal>
+    <div class="seal" role="img" aria-label="{{ result.title }}">
+      <svg><use href="#i-{% if result.tone == 'ok' %}ok{% elif result.tone == 'warn' %}warn{% else %}bad{% endif %}"/></svg>
+    </div>
+    <h1>{{ result.title }}</h1>
+    <p>{{ result.text }}</p>
+  </section>
+
+  {% if unit %}
+
+  <!-- ───── Medicine identity ───── -->
+  <section class="card section-gap" data-reveal data-delay="100">
+    <h2>{{ unit.batch.medicine.name }}</h2>
+    {% if unit.batch.medicine.generic_name %}
+      <p class="hint" style="margin-bottom:1.25rem">{{ unit.batch.medicine.generic_name }}</p>
+    {% endif %}
+
+    <dl>
+      <dt>Made by</dt><dd>{{ unit.batch.medicine.manufacturer }}</dd>
+      <dt>Batch</dt><dd class="code">{{ unit.batch.batch_number }}</dd>
+      <dt>Expiry</dt><dd>{{ unit.batch.expiry_date }}</dd>
+      <dt>Registered to</dt><dd>{{ unit.current_owner }}</dd>
+      <dt>Serial</dt><dd class="code">{{ unit.serial_number }}</dd>
+    </dl>
+
+    {% if unit.batch.is_recalled %}
+      <p class="error" style="margin-top:1rem;padding:.85rem 1rem;background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:var(--r)">
+        <b>Recall reason:</b> {{ unit.batch.recall_reason }}
+      </p>
+    {% endif %}
+  </section>
+
+  <!-- ───── Stock strip ───── -->
+  <section class="card section-gap" data-reveal data-delay="150">
+    <div class="strip-meta">
+      <div>
+        <b data-counter="{{ unit.remaining }}">{{ unit.remaining }}</b>
+        <span>tablets left</span>
+      </div>
+      <div>
+        <b data-counter="{{ unit.sold_pills }}">{{ unit.sold_pills }}</b>
+        <span>already sold</span>
+      </div>
+      <div>
+        <b data-counter="{{ unit.total_pills }}">{{ unit.total_pills }}</b>
+        <span>total in strip</span>
+      </div>
+    </div>
+
+    <div class="strip" role="img" aria-label="{{ unit.sold_pills }} sold, {{ unit.remaining }} left">
+      {% for i in "x"|ljust:unit.total_pills %}
+        {% if forloop.counter <= unit.sold_pills %}
+          <span class="pill sold"></span>
+        {% else %}
+          <span class="pill"></span>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <p class="hint">Pharmacists record sales. Checking this page does not sell or consume the code.</p>
+  </section>
+
+  <!-- ───── Sell form (pharmacy only) ───── -->
+  {% if can_sell %}
+  <section class="card section-gap" data-reveal data-delay="200">
+    <h2>Record a sale</h2>
+    <form method="post" action="{% url 'ui:sell' unit.unique_hash_code %}">{% csrf_token %}
+      <div class="field">
+        <label for="qty">Tablets sold</label>
+        <input id="qty" name="qty" type="number" min="1" max="{{ unit.remaining }}" required>
+      </div>
+      <button class="btn magnetic" type="submit">Confirm sale</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <!-- ───── Medicine information ───── -->
+  {% if show_info %}
+  {% with med=unit.batch.medicine %}
+  <section class="card section-gap med-info" data-reveal data-delay="250" aria-labelledby="info-h">
+    <h2 id="info-h">{% trans "About this medicine" %}</h2>
+    <p class="hint" style="margin-bottom:1rem">{% trans "Information from the manufacturer. Always follow the advice of your doctor or pharmacist." %}</p>
+
+    {% if med.description %}
+    <details class="info-block use" open><summary>{% trans "What it is used for" %}</summary><p>{{ med.description|linebreaksbr }}</p></details>
+    {% endif %}
+    {% if med.dosage_info %}
+    <details class="info-block dose" open><summary>{% trans "How to take it (dosage)" %}</summary><p>{{ med.dosage_info|linebreaksbr }}</p></details>
+    {% endif %}
+    {% if med.side_effects %}
+    <details class="info-block side" open><summary>{% trans "Side effects" %}</summary><p>{{ med.side_effects|linebreaksbr }}</p></details>
+    {% endif %}
+    {% if med.precautions %}
+    <details class="info-block prec"><summary>{% trans "Precautions and warnings" %}</summary><p>{{ med.precautions|linebreaksbr }}</p></details>
+    {% endif %}
+    {% if med.composition %}
+    <details class="info-block comp"><summary>{% trans "Composition" %}</summary><p>{{ med.composition|linebreaksbr }}</p></details>
+    {% endif %}
+
+    {% if not med.description and not med.dosage_info and not med.side_effects and not med.precautions and not med.composition %}
+      <p class="hint">{% trans "The manufacturer has not added product information for this medicine yet." %}</p>
+    {% endif %}
+
+    <p class="info-help">{% trans "Feeling unwell after taking a medicine? Get medical help." %}
+      <a href="{% url 'ui:report' %}?serial={{ unit.serial_number }}">{% trans "Report a problem with this pack" %}</a></p>
+  </section>
+  {% endwith %}
+  {% else %}
+  <section class="card section-gap" data-reveal data-delay="250">
+    <h2>{% trans "About this medicine" %}</h2>
+    <p class="hint" style="margin:0">{% trans "Medicine information is hidden because this pack should not be used, or its details could not be verified." %}</p>
+  </section>
+  {% endif %}
+
+  {% endif %}
+
+  <!-- ───── Back to scan ───── -->
+  <div class="actions" style="justify-content:center;margin-top:1.5rem" data-reveal>
+    <a class="btn alt magnetic" href="{% url 'ui:scan' %}">
+      <svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>
+      Scan another
+    </a>
+  </div>
+
+</div>
+{% endblock %}
